@@ -837,7 +837,7 @@ kubectl rollout restart deployment/<deployment-name>
 
 MIT License
 
-## Author
+## Developer
 Jitendra Kumar Dodwadiya
 
 Email: jitendrakumar637587@gmail.com
