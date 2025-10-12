@@ -4,6 +4,9 @@ WORKDIR /app
 
 COPY package*.json ./
 
+# Ensure postinstall script exists during npm install
+COPY scripts ./scripts
+
 RUN npm install
 
 COPY . .
