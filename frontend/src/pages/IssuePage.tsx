@@ -1,0 +1,112 @@
+import React, { useState } from 'react';
+import { FileText } from 'lucide-react';
+import { Form } from '../components/Form';
+import { ResultCard } from '../components/ResultCard';
+import { issueCredential, CredentialIssueResponse } from '../api/issuanceAPI';
+import { useToast } from '../components/Toast';
+
+export const IssuePage: React.FC = () => {
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<CredentialIssueResponse | null>(null);
+  const { add } = useToast();
+
+  const formFields = [
+    {
+      name: 'credentialId',
+      label: 'Credential ID',
+      type: 'text',
+      required: true,
+      placeholder: 'e.g., CRED-2024-001'
+    },
+    {
+      name: 'holderName',
+      label: 'Holder Name',
+      type: 'text',
+      required: true,
+      placeholder: 'Jitendra'
+    },
+    {
+      name: 'issuerName',
+      label: 'Issuer Name',
+      type: 'text',
+      required: true,
+      placeholder: 'IIEST Shibpur'
+    },
+    {
+      name: 'credentialType',
+      label: 'Credential Type',
+      type: 'text',
+      required: true,
+      placeholder: 'Bachelor Degree'
+    },
+    {
+      name: 'expiryDate',
+      label: 'Expiry Date (Optional)',
+      type: 'date',
+      required: false
+    }
+  ];
+
+  const handleSubmit = async (formData: Record<string, string>) => {
+    setLoading(true);
+    setResult(null);
+
+    try {
+      const credentialData = {
+        credentialId: formData.credentialId,
+        holderName: formData.holderName,
+        issuerName: formData.issuerName,
+        credentialType: formData.credentialType,
+        ...(formData.expiryDate && { expiryDate: formData.expiryDate })
+      };
+
+      const response = await issueCredential(credentialData);
+      setResult(response);
+      if (response.success) add('Credential issued successfully', 'success');
+      else add(response.message || 'Failed to issue credential', 'error');
+    } catch (error: any) {
+      setResult({
+        success: false,
+        message: error.message || 'Failed to issue credential'
+      });
+      add('Failed to issue credential', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto">
+  <div className="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-8 dark:bg-slate-900 dark:ring-slate-800 transition-colors duration-300">
+        <div className="flex items-center space-x-3 mb-8">
+          <FileText className="w-8 h-8 text-blue-600" />
+          <div>
+            <h1 className="text-2xl font-semibold">Issue Credential</h1>
+            <p className="text-slate-600 mt-1 text-sm">Create and issue new credentials</p>
+          </div>
+        </div>
+
+        <Form
+          fields={formFields}
+          onSubmit={handleSubmit}
+          submitLabel="Issue Credential"
+          loading={loading}
+        />
+
+        {loading && (
+          <div className="mt-6 animate-pulse space-y-3">
+            <div className="h-4 bg-slate-200 rounded w-1/3"></div>
+            <div className="h-20 bg-slate-200 rounded"></div>
+          </div>
+        )}
+        {result && !loading && (
+          <ResultCard
+            type={result.success ? 'success' : 'error'}
+            message={result.message}
+            details={result.data}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
