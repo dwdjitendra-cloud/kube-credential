@@ -832,9 +832,4 @@ kubectl rollout restart deployment/<deployment-name>
 MIT License
 
 ## Author
-
-Full Stack Engineer Assignment - Kube Credential System
-
----
-
-**Note**: This is a demonstration project for a Full Stack Engineer assignment, showcasing microservices architecture, containerization, and cloud-native development practices.
+Jitendra Kumar Dodwadiya
