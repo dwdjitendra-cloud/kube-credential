@@ -289,8 +289,8 @@ Invoke-RestMethod -Uri "https://<your-verification>.onrender.com/api/verify" -Me
 3. Build Command: `npm ci && npm run build` (or Vercel auto-detect)
 4. Output Directory: `dist`
 5. Environment Variables:
-   - `VITE_ISSUANCE_API_URL` = `https://<your-issuance>.onrender.com/api`
-   - `VITE_VERIFICATION_API_URL` = `https://<your-verification>.onrender.com/api`
+  - `VITE_ISSUANCE_API_URL` = `https://kube-credential-4255.onrender.com/api`
+  - `VITE_VERIFICATION_API_URL` = `https://kube-credential-verification-backend.onrender.com/api`
 6. Deploy → get a URL like `https://your-app.vercel.app`.
 
 If you later change backend URLs, update env vars in Vercel and redeploy.
