@@ -76,13 +76,13 @@ export const IssuePage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
-  <div className="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-8 dark:bg-slate-900 dark:ring-slate-800 transition-colors duration-300">
-        <div className="flex items-center space-x-3 mb-8">
-          <FileText className="w-8 h-8 text-blue-600" />
+    <div className="max-w-xl sm:max-w-2xl mx-auto">
+  <div className="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-5 sm:p-8 dark:bg-slate-900 dark:ring-slate-800 transition-colors duration-300">
+        <div className="flex items-center gap-3 mb-6 sm:mb-8">
+          <FileText className="w-7 h-7 sm:w-8 sm:h-8 text-blue-600" />
           <div>
-            <h1 className="text-2xl font-semibold">Issue Credential</h1>
-            <p className="text-slate-600 mt-1 text-sm">Create and issue new credentials</p>
+            <h1 className="text-xl sm:text-2xl font-semibold">Issue Credential</h1>
+            <p className="text-slate-600 mt-1 text-xs sm:text-sm">Create and issue new credentials</p>
           </div>
         </div>
 
@@ -95,8 +95,8 @@ export const IssuePage: React.FC = () => {
 
         {loading && (
           <div className="mt-6 animate-pulse space-y-3">
-            <div className="h-4 bg-slate-200 rounded w-1/3"></div>
-            <div className="h-20 bg-slate-200 rounded"></div>
+            <div className="h-3 sm:h-4 bg-slate-200 rounded w-1/3"></div>
+            <div className="h-16 sm:h-20 bg-slate-200 rounded"></div>
           </div>
         )}
         {result && !loading && (

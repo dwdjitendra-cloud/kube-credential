@@ -31,12 +31,12 @@ export const Form: React.FC<FormProps> = ({ fields, onSubmit, submitLabel, loadi
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+  <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
       {fields.map((field) => (
         <div key={field.name}>
           <label
             htmlFor={field.name}
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 transition-colors duration-300"
+            className="block text-sm sm:text-[0.95rem] font-medium text-slate-700 dark:text-slate-300 mb-2 transition-colors duration-300"
           >
             {field.label} {field.required && <span className="text-red-500">*</span>}
           </label>
@@ -48,7 +48,7 @@ export const Form: React.FC<FormProps> = ({ fields, onSubmit, submitLabel, loadi
               placeholder={field.placeholder}
               value={formData[field.name] || ''}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100"
+              className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 text-sm sm:text-base"
               rows={3}
             />
           ) : (
@@ -60,7 +60,7 @@ export const Form: React.FC<FormProps> = ({ fields, onSubmit, submitLabel, loadi
               placeholder={field.placeholder}
               value={formData[field.name] || ''}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100"
+              className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 text-sm sm:text-base"
             />
           )}
         </div>
@@ -68,7 +68,7 @@ export const Form: React.FC<FormProps> = ({ fields, onSubmit, submitLabel, loadi
       <button
         type="submit"
         disabled={loading}
-  className="w-full bg-brand-primary text-white py-2.5 px-5 rounded-md font-medium hover:brightness-110 disabled:bg-slate-400 disabled:cursor-not-allowed transition shadow-sm"
+  className="w-full bg-brand-primary text-white py-2.5 px-5 rounded-md font-medium text-sm sm:text-base hover:brightness-110 disabled:bg-slate-400 disabled:cursor-not-allowed transition shadow-sm"
       >
         {loading ? 'Processing…' : submitLabel}
       </button>
