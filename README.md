@@ -814,6 +814,19 @@ docker-compose up --build
 ```
 
 ### Kubernetes Pod Issues
+### Slow first request after idle (Render free tier)
+
+Render free web services sleep after about 15 minutes of inactivity. The next request must “wake” the instance, which can take from several seconds up to a minute. To avoid this:
+
+- Set up a free uptime monitor (UptimeRobot) to ping your health endpoints every 5–10 minutes.
+  - Create two HTTP monitors:
+    - https://kube-credential-4255.onrender.com/api/health
+    - https://kube-credential-verification-backend.onrender.com/api/health
+  - Interval: 5 minutes
+- Ensure MONGODB_URI is set in production. The app disables in-memory Mongo in production to avoid long binary downloads.
+
+The frontend now shows a brief “Waking server…” notice if a request takes longer than 5 seconds, so users know what’s happening on the very first request after idle.
+
 ```bash
 # Check pod logs
 kubectl logs -f <pod-name>

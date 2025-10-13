@@ -8,6 +8,12 @@ export const connectDB = async (): Promise<void> => {
     let mongoURI = process.env.MONGODB_URI;
 
     if (!mongoURI) {
+      // Only allow in-memory Mongo for non-production environments
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error(
+          'MONGODB_URI is not set in production. Please configure the environment variable.'
+        );
+      }
       // Fallback to shared in-memory MongoDB for local development on fixed port
       const fixedPort = 27018;
       const dbName = 'kube-credential';
@@ -26,7 +32,13 @@ export const connectDB = async (): Promise<void> => {
       }
     }
 
-    await mongoose.connect(mongoURI);
+    await mongoose.connect(mongoURI, {
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 20000,
+      maxPoolSize: 10,
+      minPoolSize: 1,
+      heartbeatFrequencyMS: 10000
+    } as any);
 
     console.log('MongoDB connected successfully');
   } catch (error) {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { Form } from '../components/Form';
 import { ResultCard } from '../components/ResultCard';
@@ -7,6 +7,8 @@ import { useToast } from '../components/Toast';
 
 export const VerifyPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
+  const [isWaking, setIsWaking] = useState(false);
+  const wakeTimerRef = useRef<number | null>(null);
   const [result, setResult] = useState<CredentialVerifyResponse | null>(null);
   const { add } = useToast();
 
@@ -23,6 +25,9 @@ export const VerifyPage: React.FC = () => {
   const handleSubmit = async (formData: Record<string, string>) => {
     setLoading(true);
     setResult(null);
+    // Show a wake-up notice if the request takes longer than 5 seconds
+    if (wakeTimerRef.current) window.clearTimeout(wakeTimerRef.current);
+    wakeTimerRef.current = window.setTimeout(() => setIsWaking(true), 5000);
 
     try {
       const response = await verifyCredential(formData.credentialId);
@@ -39,6 +44,11 @@ export const VerifyPage: React.FC = () => {
       add('Failed to verify credential', 'error');
     } finally {
       setLoading(false);
+      if (wakeTimerRef.current) {
+        window.clearTimeout(wakeTimerRef.current);
+        wakeTimerRef.current = null;
+      }
+      setIsWaking(false);
     }
   };
 
@@ -71,6 +81,11 @@ export const VerifyPage: React.FC = () => {
           <div className="mt-6 animate-pulse space-y-3">
             <div className="h-3 sm:h-4 bg-slate-200 rounded w-1/3"></div>
             <div className="h-16 sm:h-20 bg-slate-200 rounded"></div>
+          </div>
+        )}
+        {loading && isWaking && (
+          <div className="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Waking server on free hosting… first request after idle can take up to a minute.
           </div>
         )}
         {result && !loading && (
