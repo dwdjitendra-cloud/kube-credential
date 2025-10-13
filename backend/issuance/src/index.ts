@@ -1,5 +1,5 @@
 import express, { Application } from 'express';
-import cors from 'cors';
+import cors, { CorsOptions } from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
 import { connectDB } from './utils/db';
@@ -12,7 +12,27 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 const app: Application = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+// CORS: allow Vercel frontend and local dev
+const allowedOrigins = [
+  process.env.FRONTEND_ORIGIN,
+  'https://kube-credential-chi-pied.vercel.app',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173'
+].filter(Boolean) as string[];
+
+const corsOptions: CorsOptions = {
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true); // allow non-browser or same-origin
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
