@@ -1,5 +1,7 @@
 # Kube Credential System
 
+[![Keep Render services warm](https://github.com/dwdjitendra-cloud/kube-credential/actions/workflows/keep-alive.yml/badge.svg)](https://github.com/dwdjitendra-cloud/kube-credential/actions/workflows/keep-alive.yml)
+
 A complete microservices-based credential issuance and verification system built with Node.js, TypeScript, MongoDB Atlas, Docker, and Kubernetes. This system demonstrates production-grade microservices architecture with containerization and orchestration capabilities.
 
 ## Live URLs
