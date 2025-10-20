@@ -755,11 +755,15 @@ Also set a distinct `WORKER_ID` per instance to observe behavior in responses.
 - Real-time validation
 - Success/Error feedback with worker ID
 
+![Issue Credential Page](assets/screenshots/issue-credential.png)
+
 ### Verify Credential Page
 - Simple verification interface
 - Displays full credential details
 - Shows issuance and verification worker IDs
 - Indicates expiry status
+
+![Verify Credential Page](assets/screenshots/verify-credential.png)
 
 Tip: The UI supports dark mode. Use the theme toggle in the header; your preference is saved to `localStorage` and applied immediately on page load to avoid flicker.
 
